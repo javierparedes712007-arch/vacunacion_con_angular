@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoggyCare | Control de Vacunación Canina Profesional</title>
+    <!-- Favicon de Perro Feliz -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐕</text></svg>">
+    <!-- Hojas de estilos -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- BARRA LATERAL (SIDEBAR SIDE) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">
+                    <!-- Icono SVG: Silueta de Perro o Pata Amigable -->
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"
+                            fill="none" />
+                        <path
+                            d="M12 2a4 4 0 0 0-4 4v5c0 .32.06.62.18.9l-3.32 3.32a3 3 0 0 0 0 4.24l.06.06a3 3 0 0 0 4.24 0L11 17.76V20a1 1 0 0 0 2 0v-2.24l1.84 1.84a3 3 0 0 0 4.24 0l.06-.06a3 3 0 0 0 0-4.24L15.82 12.1c.12-.28.18-.58.18-.9V6a4 4 0 0 0-4-4z"
+                            fill="currentColor" />
+                    </svg>
+                </div>
+                <span class="sidebar-title">DoggyCare</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="nav-item active" onclick="switchSection('dashboard', this)">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="9" />
+                        <rect x="14" y="3" width="7" height="5" />
+                        <rect x="14" y="12" width="7" height="9" />
+                        <rect x="3" y="16" width="7" height="5" />
+                    </svg>
+                    Dashboard Canino
+                </a>
+                <a class="nav-item" onclick="switchSection('mascotas', this)">
+                    <!-- Icono de Perrito -->
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M12 2c-3.87 0-7 3.13-7 7 0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7z" />
+                        <path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1z" />
+                    </svg>
+                    Nuestros Pacientes
+                </a>
+                <a class="nav-item" onclick="switchSection('vacunas', this)">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M4.5 16.5c-1.5 1.25-1.5 3.25 0 4.5s3.25 1.5 4.5 0l11-11c1.5-1.25 1.5-3.25 0-4.5s-3.25-1.5-4.5 0z" />
+                        <path d="M11 7l4 4" />
+                        <path d="M6 14l2 2" />
+                    </svg>
+                    Vacunas Caninas
+                </a>
+                <a class="nav-item" onclick="switchSection('vacunaciones', this)">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                        <line x1="16" y1="2" x2="16" y2="6" />
+                        <line x1="8" y1="2" x2="8" y2="6" />
+                        <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                    Control de Inmunización
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-avatar">🩺</div>
+                <div class="user-info">
+                    <span class="user-name">Dr. Martín Ortiz</span>
+                    <span class="user-role">Esp. en Caninos</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ÁREA DE CONTENIDO PRINCIPAL -->
+        <main class="main-content">
+            <!-- CABECERA PRINCIPAL -->
+            <header class="main-header">
+                <div class="header-title-wrapper">
+                    <h1 id="main-section-title">Dashboard Clínico</h1>
+                    <p id="main-section-subtitle">Panel general de salud y control preventivo para perros.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="date-badge">
+                        <span>🐕</span>
+                        <span id="current-date-span">Jueves, 28 de Mayo</span>
+                    </div>
+                    <button class="btn btn-primary" id="global-add-btn" onclick="openGlobalAddModal()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        Nuevo Registro
+                    </button>
+                </div>
+            </header>
+
+            <!-- ================= SECTION: DASHBOARD ================= -->
+            <section id="section-dashboard" class="app-section active">
+                <!-- Tarjetas de Estadísticas -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-details">
+                            <h3>Caninos Registrados</h3>
+                            <div class="stat-value" id="stat-pets">0</div>
+                        </div>
+                        <div class="stat-icon-box amber">
+                            <!-- SVG de Perro Amigable -->
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path
+                                    d="M4.5 10.5C3.5 10.5 2 11.5 2 13s1.5 2.5 2.5 2.5h15c1 0 2.5-1 2.5-2.5s-1.5-2.5-2.5-2.5M6 10.5V6a4 4 0 0 1 8 0v4.5" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-details">
+                            <h3>Catálogo de Vacunas</h3>
+                            <div class="stat-value" id="stat-vaccines">0</div>
+                        </div>
+                        <div class="stat-icon-box teal">
+                            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M4.5 16.5c-1.5 1.25-1.5 3.25 0 4.5s3.25 1.5 4.5 0l11-11c1.5-1.25 1.5-3.25 0-4.5s-3.25-1.5-4.5 0z" />
+                                <path d="M11 7l4 4" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-details">
+                            <h3>Dosis Aplicadas</h3>
+                            <div class="stat-value" id="stat-records">0</div>
+                        </div>
+                        <div class="stat-icon-box success">
+                            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                <line x1="3" y1="10" x2="21" y2="10" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Dividido -->
+                <div class="dashboard-layout">
+                    <!-- Lista de Actividad Reciente -->
+                    <div class="card-panel">
+                        <div class="card-panel-header">
+                            <h2>Últimas Aplicaciones Caninas</h2>
+                            <span class="badge badge-adulto">Inmunizaciones Recientes</span>
+                        </div>
+                        <div class="activity-list" id="dashboard-activity-list">
+                            <!-- Carga dinámica -->
+                            <div class="empty-state">
+                                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                    <polyline points="22 4 12 14.01 9 11.01" />
+                                </svg>
+                                <h4>No hay actividades recientes</h4>
+                                <p>Comienza registrando la vacunación de un canino.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Distribución de Pacientes por Etapa de Vida -->
+                    <div class="card-panel">
+                        <div class="card-panel-header">
+                            <h2>Distribución por Edad (Ciclo Canino)</h2>
+                        </div>
+                        <div class="species-breakdown">
+                            <div class="breakdown-row">
+                                <div class="breakdown-label">
+                                    <span>Cachorros (≤ 1 año) 🐾</span>
+                                    <span id="pct-puppy">0%</span>
+                                </div>
+                                <div class="breakdown-bar-container">
+                                    <div class="breakdown-bar dog" id="bar-puppy"></div>
+                                </div>
+                            </div>
+                            <div class="breakdown-row">
+                                <div class="breakdown-label">
+                                    <span>Adultos (2 a 7 años) 🐕</span>
+                                    <span id="pct-adult">0%</span>
+                                </div>
+                                <div class="breakdown-bar-container">
+                                    <div class="breakdown-bar cat" id="bar-adult"></div>
+                                </div>
+                            </div>
+                            <div class="breakdown-row">
+                                <div class="breakdown-label">
+                                    <span>Senior (> 7 años) 🦮</span>
+                                    <span id="pct-senior">0%</span>
+                                </div>
+                                <div class="breakdown-bar-container">
+                                    <div class="breakdown-bar other" id="bar-senior"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION: MASCOTAS (PACIENTES) ================= -->
+            <section id="section-mascotas" class="app-section">
+                <!-- Barra de Búsqueda y Filtros -->
+                <div class="controls-bar">
+                    <div class="search-wrapper">
+                        <svg class="search-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <input type="text" class="search-input" id="search-pets"
+                            placeholder="Buscar por nombre o raza de perro..." oninput="filterPets()">
+                    </div>
+                    <div class="filters-wrapper">
+                        <select class="select-filter" id="filter-pets-stage" onchange="filterPets()">
+                            <option value="">Todas las edades</option>
+                            <option value="Cachorro">Cachorros (≤ 1 año)</option>
+                            <option value="Adulto">Adultos (2-7 años)</option>
+                            <option value="Senior">Seniors (> 7 años)</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="openModal('modal-mascota')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                            </svg>
+                            Registrar Canino
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grilla de Pacientes Caninos -->
+                <div class="grid-layout" id="pets-grid">
+                    <!-- Cargando... -->
+                </div>
+            </section>
+
+            <!-- ================= SECTION: VACUNAS ================= -->
+            <section id="section-vacunas" class="app-section">
+                <!-- Filtros y Añadir -->
+                <div class="controls-bar">
+                    <div class="search-wrapper">
+                        <svg class="search-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <input type="text" class="search-input" id="search-vaccines"
+                            placeholder="Buscar vacuna por nombre o descripción..." oninput="filterVaccines()">
+                    </div>
+                    <button class="btn btn-primary" onclick="openModal('modal-vacuna')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        Registrar Vacuna Canina
+                    </button>
+                </div>
+
+                <!-- Grilla de Vacunas -->
+                <div class="grid-layout" id="vaccines-grid">
+                    <!-- Cargando... -->
+                </div>
+            </section>
+
+            <!-- ================= SECTION: VACUNACIONES (CONTROL) ================= -->
+            <section id="section-vacunaciones" class="app-section">
+                <!-- Filtros y Registrar -->
+                <div class="controls-bar">
+                    <div class="search-wrapper">
+                        <svg class="search-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <input type="text" class="search-input" id="search-records"
+                            placeholder="Buscar por veterinario, perro o vacuna..." oninput="filterRecords()">
+                    </div>
+                    <button class="btn btn-primary" onclick="openModal('modal-vacunacion')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        Aplicar Vacuna Canina
+                    </button>
+                </div>
+
+                <!-- Tabla de Historial Clínico de Inmunización -->
+                <div class="table-responsive">
+                    <table class="clinical-table">
+                        <thead>
+                            <tr>
+                                <th>Paciente Canino</th>
+                                <th>Raza</th>
+                                <th>Vacuna Aplicada</th>
+                                <th>Fecha de Aplicación</th>
+                                <th>Médico Veterinario</th>
+                                <th style="text-align: right;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="records-table-body">
+                            <!-- Cargando... -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- =========================== MODALES =========================== -->
+    <!-- ================================================================= -->
+
+    <!-- MODAL: REGISTRAR / EDITAR PACIENTE CANINO -->
+    <div class="modal-overlay" id="modal-mascota">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-mascota-title">Registrar Paciente Canino</h3>
+                <button class="modal-close-btn" onclick="closeModal('modal-mascota')">&times;</button>
+            </div>
+            <form id="form-mascota" onsubmit="saveMascota(event)">
+                <input type="hidden" id="mascota-id">
+                <!-- Se pre-establece especie a Perro de forma oculta para mantener compatibilidad -->
+                <input type="hidden" id="mascota-especie" value="Perro">
+                <div class="modal-body">
+                    <div class="form-group" style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem;">
+                        <div>
+                            <label class="form-label" for="mascota-nombre">Nombre del Perro *</label>
+                            <input type="text" id="mascota-nombre" class="form-control"
+                                placeholder="Ej. Max, Firulais, Kira" required>
+                        </div>
+                        <div>
+                            <label class="form-label" for="mascota-edad">Edad (Años) *</label>
+                            <input type="number" id="mascota-edad" class="form-control" min="0" max="25"
+                                placeholder="Ej. 2" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="mascota-raza">Raza Canina *</label>
+                        <input type="text" id="mascota-raza" class="form-control"
+                            placeholder="Ej. Labrador, Beagle, Pastor Alemán, Criollo" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline"
+                            onclick="closeModal('modal-mascota')">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Registrar Paciente</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: REGISTRAR / EDITAR VACUNA CANINA -->
+    <div class="modal-overlay" id="modal-vacuna">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-vacuna-title">Registrar Nueva Vacuna</h3>
+                <button class="modal-close-btn" onclick="closeModal('modal-vacuna')">&times;</button>
+            </div>
+            <form id="form-vacuna" onsubmit="saveVacuna(event)">
+                <input type="hidden" id="vacuna-id">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label" for="vacuna-nombre">Nombre de la Vacuna *</label>
+                        <input type="text" id="vacuna-nombre" class="form-control"
+                            placeholder="Ej. Sextuple Canina, Antirrábica" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="vacuna-descripcion">Descripción de Dosis / Indicaciones</label>
+                        <textarea id="vacuna-descripcion" class="form-control" rows="3"
+                            placeholder="Detalla su función, dosis en ml, o periodo de refuerzo recomendado..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline"
+                            onclick="closeModal('modal-vacuna')">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Registrar Vacuna</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: APLICAR / EDITAR VACUNACIÓN CANINA -->
+    <div class="modal-overlay" id="modal-vacunacion">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-vacunacion-title">Registrar Inmunización Canina</h3>
+                <button class="modal-close-btn" onclick="closeModal('modal-vacunacion')">&times;</button>
+            </div>
+            <form id="form-vacunacion" onsubmit="saveVacunacion(event)">
+                <input type="hidden" id="vacunacion-id">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label" for="vacunacion-mascota">Seleccionar Paciente Canino *</label>
+                        <select id="vacunacion-mascota" class="form-control" required>
+                            <option value="">Selecciona un perro...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="vacunacion-vacuna">Seleccionar Vacuna Canina *</label>
+                        <select id="vacunacion-vacuna" class="form-control" required>
+                            <option value="">Selecciona una vacuna...</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div>
+                            <label class="form-label" for="vacunacion-fecha">Fecha de Aplicación *</label>
+                            <input type="date" id="vacunacion-fecha" class="form-control" required>
+                        </div>
+                        <div>
+                            <label class="form-label" for="vacunacion-veterinario">Veterinario Responsable *</label>
+                            <input type="text" id="vacunacion-veterinario" class="form-control"
+                                placeholder="Ej. Dr. Martín Ortiz" required>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline"
+                            onclick="closeModal('modal-vacunacion')">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Registrar Aplicación</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR DE NOTIFICACIONES TOAST -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Script de aplicación -->
+    <script src="app.js"></script>
+</body>
+
+</html>
